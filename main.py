@@ -11,7 +11,15 @@ CONFESSION = (
 )
 
 
+def validate(confession: str) -> str:
+    """One sentence, 1-200 characters, no embedded newline."""
+    if not 1 <= len(confession) <= 200 or "\n" in confession:
+        raise ValueError("confession must be one line of 1-200 characters")
+    return confession
+
+
 def main() -> None:
+    validate(CONFESSION)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(CONFESSION)
